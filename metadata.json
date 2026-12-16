@@ -1,0 +1,9 @@
+{
+    "id":"TheSpireOfInsanity",
+    "name":"The Spire of Insanity",
+    "author": ["Piralho17"],
+    "description": "My first ever mod \n WARNING: This mod will most like suck complete ass and balls so be ready for some trash headead your way",
+    "prefix": "TSoI",
+    "main_file":"main.lua",
+    "version": "0.0.1"
+}
