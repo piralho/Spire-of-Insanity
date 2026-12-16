@@ -1,3 +1,17 @@
+--atlas just means like sprite stuff
+--#region Atlases
+
+SMODS.Atlas {
+    key = "placeholders",
+    path = "placeholder.png",
+    px = 71,
+    py = 95
+}
+
+--#endregion
+
+--#region File Loading
+
 -- local means that this variable is only for this file
 -- .. means connenct strings ex: "ab" .. "cd" == "abcd"
 -- SMODS.NFS is like the library we use to load files from a directory
@@ -12,3 +26,5 @@ for _, file in ipairs(jokers_src) do
     assert(SMODS.load_file("src/jokers/" .. file))()
 -- i guess we have to end for loops instead of just stopping the indentation
 end
+
+--#endregion
