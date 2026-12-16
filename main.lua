@@ -1,6 +1,14 @@
--- SMODS.NFS is just how we load files from a directory i guess
+-- local means that this variable is only for this file
+-- .. means connenct strings ex: "ab" .. "cd" == "abcd"
+-- SMODS.NFS is like the library we use to load files from a directory
+-- this code will "get" the items in the folder made of the current mods folder provided by smods + src/jokers which is where we keep our jokers
+-- also this variable is a table and is like a list but with first index being 1 instead of 0
 local jokers_src = SMODS.NFS.getDirectoryItems(SMODS.current_mod.path .. "src/jokers")
+-- ipairs gives you a position object pair for a for loop like if in python we could turn [7,4] into [(1,7),(2,4)] also it starts at 1 here
+-- we don't care about position so we set it as an _ but we do care about the file name so we set that to file
 for _, file in ipairs(jokers_src) do
-    -- assert is like in python where it tries to check if the file is really there with load file and if it isn't it throws out an error
+    -- here we load the joker files relative to the current folder and we assert it so that if some bullshit happens and it returns nil instead of a function it goes "nuh uh uh" and stops the code
+    -- also the parenthesis at the end is to run the function because joker files are loaded as functions i guess
     assert(SMODS.load_file("src/jokers/" .. file))()
+-- i guess we have to end for loops instead of just stopping the indentation
 end
