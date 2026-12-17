@@ -9,6 +9,20 @@ SMODS.Atlas {
 }
 
 SMODS.Atlas {
+    key = "tarots",
+    path = "tarots.png",
+    px = 71,
+    py = 95
+}
+
+SMODS.Atlas {
+    key = "boosters",
+    path = "boosters.png",
+    px = 71,
+    py = 95
+}
+
+SMODS.Atlas {
     key = "eggman",
     path = "eggman.png",
     px =  935,
@@ -34,6 +48,31 @@ for _, file in ipairs(jokers_src) do
 -- i guess we have to end for loops instead of just stopping the indentation
 end
 
+local consumables_src = SMODS.NFS.getDirectoryItems(SMODS.current_mod.path .. "src/consumables")
+for _, file in ipairs(consumables_src) do
+    assert(SMODS.load_file("src/consumables/" .. file))()
+end
+
+local boosters_src = SMODS.NFS.getDirectoryItems(SMODS.current_mod.path .. "src/boosters")
+for _, file in ipairs(boosters_src) do
+    assert(SMODS.load_file("src/boosters/" .. file))()
+end
+
+--set bomb fish typr
+SMODS.ConsumableType {
+    key = "tsoi_bomb_fish",
+    primary_colour = HEX("E36920"),
+    secondary_colour = HEX("141211"),
+    default = "c_tsoi_toil_consumable",
+    shop_rate = 0,
+}
+
+--set all jokers from the mod into a pool
+SMODS.ObjectType ({
+    key = "tsoi_insanity",
+    default = "j_tsoi_egg"
+})
+
 --#endregion
 
 --#region Sound Loading
@@ -41,3 +80,4 @@ end
 SMODS.Sound:register_global()
 
 --#endregion
+

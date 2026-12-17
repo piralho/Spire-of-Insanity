@@ -13,6 +13,7 @@ SMODS.Joker{
         }},
     rarity = 1,
     cost = 5,
+    pools = {["tsoi_insanity"] = true},
     --when the game asks for values it uses this instead of config for some reason
     loc_vars = function(self, infoqueue, card)
         return {

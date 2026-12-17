@@ -15,7 +15,7 @@ SMODS.Joker{
     rarity = 1,
     cost = 2,
     blueprint_compat = false,
-
+    pools = {["tsoi_insanity"] = true},
     loc_vars = function(self, infoqueue, card)
         return {
             vars = {

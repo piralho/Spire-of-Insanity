@@ -1,8 +1,8 @@
 return {
     descriptions = {
         Joker = {
-            -- j is the universal index for a joker and TSoI is my mods thing and test joker is the joker I made
-            j_TSoI_test_joker = {
+            -- j is the universal index for a joker and tsoi is my mods thing and test joker is the joker I made
+            j_tsoi_test_joker = {
                 name = "Test Joker",
                 text = {
                     -- {C:chips} makes the text blue until the {} I think
@@ -11,7 +11,7 @@ return {
                     "{C:chips}+#1#{} chips"
                 },
             },
-            j_TSoI_icle_joker = {
+            j_tsoi_icle_joker = {
                 name = "Icle Joker",
                 text = {
                     {
@@ -25,7 +25,7 @@ return {
                     }
                 },
             },
-            j_TSoI_quiz_joker = {
+            j_tsoi_quiz_joker = {
                 name = "Quiz Joker",
                 text = {
                     {
@@ -36,7 +36,7 @@ return {
                   }
                 }
             },
-            j_TSoI_egg = {
+            j_tsoi_egg = {
                 name = "Egg?",
                 text = {{
                     "This joker gains {C:money}$#1#{} of",
@@ -50,7 +50,7 @@ return {
                     }
                 }
             },
-            j_TSoI_eggman = {
+            j_tsoi_eggman = {
                 name = "E.G.G.M.A.N",
                 text = {
                     {
@@ -64,22 +64,72 @@ return {
                     "into a {C:attention}Stone Card.",
                     "{C:attention}Stone Cards{} now give",
                     "{C:chips}+#2# chips{}, {X:mult,C:white} X#3# {} mult",
-                    "and {C:money}+$#4# dollars."
+                    "and {C:money}+$#4#."
                     }
                 }
             },
-            j_TSoI_exam_joker = {
+            j_tsoi_exam_joker = {
                 name = "Exam Joker",
                 text = {
                     "While this joker is held",
                     "{C:attention}Booster Packs{} are {C:money}free"
                 }
             },
-            j_TSoI_essay_joker = {
+            j_tsoi_essay_joker = {
                 name = "Essay Joker",
                 text = {"While this joker is {C:green}held",
                 "All shop prices will be {C:attention}halved"
                 }
+            }
+        },
+        Tarot = {
+            c_tsoi_work_consumable = {
+                name = "Work consumable",
+                text = {"Grants {C:money}$#1#{} when used"}
+            },
+        },
+        tsoi_bomb_fish = {
+            c_tsoi_toil_consumable = {
+                name = "Toil Consumable",
+                text = {
+                    "Grants {C:money}$#1#{} per played {C:blue}hands",
+                    "{C:inactive,s:0.8}Currently at {C:money,s:0.8}$#2#"
+
+                }
+            }
+        },
+        Other = {
+            undiscovered_tsoi_bomb_fish = {
+                name = "Undiscovered Bomb Fish",
+                text = {
+                    "Purchase or use",
+                    "this card in an",
+                    "unseeded run to",
+                    "learn what it does"
+                        }
+                                            },
+            p_tsoi_PCHOOOOO = {
+                name = "PCHOOOOO Pack",
+                text = {"Choose {C:attention}#1#{} of up to",
+                        "{C:attention}#2#{} {C:tsoi_bomb_fish}Bomb Fish{} cards to",
+                        "be used immediately"}
+                                },
+            p_tsoi_insanity = {
+                name = "Insanity Pack",
+                text = {"Choose {C:attention}#1#{} of up to",
+                        "{C:attention}#2#{} {C:tsoi_insanity}Insane{} Jokers"}
+
+                                },
+    misc = {
+        dictionary = {
+            b_tsoi_bomb_fish_cards = "Bomb Fish Cards",
+            k_tsoi_bomb_fish = "Bomb Fish",
+            k_tsoi_PCHOOOOO = "PCHOOOOO Pack",
+            k_tsoi_insanity = "Insanity Pack"
+                        },
+        labels = {
+            tsoi_bomb_fish = "Bomb Fish"
+                    }
             }
         }
     }

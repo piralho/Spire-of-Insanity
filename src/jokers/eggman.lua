@@ -15,7 +15,10 @@ SMODS.Joker{
     },
     rarity = 3,
     cost = 2,
-    in_pool = false,
+    set = "tsoi_insanity",
+    in_pool = function(self, args)
+        return false
+    end,
     loc_vars = function(self, infoqueue, card)
         return {
             vars = {
@@ -44,7 +47,7 @@ SMODS.Joker{
                     trigger = 'after',
                     delay = 0.0,
                     func = function()
-                    play_sound('TSoI_pingas', 0.96 + math.random() * 0.08, 1) 
+                    play_sound('tsoi_pingas', 0.96 + math.random() * 0.08, 1) 
                     card:juice_up()
                     return true
                     end
@@ -54,7 +57,7 @@ SMODS.Joker{
             for i_card = #context.full_hand, 1, -1 do
                 card = context.full_hand[i_card]
                 if not SMODS.has_enhancement(card, "m_stone") then
-                    play_sound("TSoI_pingas", 0.75, 1)
+                    play_sound("tsoi_pingas", 0.75, 1)
                     card:set_ability("m_stone", nil, true)
                     break
                 end

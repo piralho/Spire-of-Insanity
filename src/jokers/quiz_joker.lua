@@ -11,8 +11,9 @@ SMODS.Joker{
             discards = 2
         }
     },
-    rarity = 3,
+    rarity = 2,
     cost = 7,
+    pools = {["tsoi_insanity"] = true},
     loc_vars = function(self, infoqueue, card)
         return {
             vars = {

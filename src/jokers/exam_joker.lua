@@ -6,6 +6,7 @@ SMODS.Joker {
     blueprint_compat = false,
     cost = 5,
     discovered = true,
+    pools = {["tsoi_insanity"] = true},
 
     calculate = function(self, card, context)
         if context.create_shop_booster then
