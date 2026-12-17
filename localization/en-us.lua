@@ -75,6 +75,12 @@ return {
                     "{C:attention}Booster Packs{} are {C:money}free"
                 }
             },
+            j_TSoI_essay_joker = {
+                name = "Essay Joker",
+                text = {"While this joker is {C:green}held",
+                "All shop prices will be {C:attention}halved"
+                }
+            }
         }
     }
 }
