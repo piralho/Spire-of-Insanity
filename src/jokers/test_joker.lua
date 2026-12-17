@@ -1,20 +1,18 @@
 SMODS.Joker{
     key = "test_joker",
-    atlas = "placeholders",
+    atlas = "jokers",
+    discovered = true,
     -- where in our placeholer image we will take the image (these values are multiplied by the ones is the atlas)
     pos = {
-        x = 0,
-        y = 0
+        x = 3,
+        y = 10
     },
     --the info of the joker
-    config = {
-        extra = {
+    config = {extra = {
             chips = 100
-        }
-    },
+        }},
     rarity = 1,
     cost = 5,
-
     --when the game asks for values it uses this instead of config for some reason
     loc_vars = function(self, infoqueue, card)
         return {
@@ -24,7 +22,6 @@ SMODS.Joker{
             }
         }
     end,
-
     --what is run when the joker is played
     calculate = function(self, card, context)
         -- if we are in the main joker scoring phase (like when sly joker does its thing or smth)
@@ -35,7 +32,5 @@ SMODS.Joker{
             }
         end
     end
-
-
     -- there are other thing we can add here like blueprint_compat = false 
 }

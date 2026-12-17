@@ -2,10 +2,17 @@
 --#region Atlases
 
 SMODS.Atlas {
-    key = "placeholders",
-    path = "placeholder.png",
+    key = "jokers",
+    path = "jokers.png",
     px = 71,
     py = 95
+}
+
+SMODS.Atlas {
+    key = "eggman",
+    path = "eggman.png",
+    px =  935,
+    py =  1245
 }
 
 --#endregion
@@ -26,5 +33,11 @@ for _, file in ipairs(jokers_src) do
     assert(SMODS.load_file("src/jokers/" .. file))()
 -- i guess we have to end for loops instead of just stopping the indentation
 end
+
+--#endregion
+
+--#region Sound Loading
+
+SMODS.Sound:register_global()
 
 --#endregion

@@ -1,24 +1,18 @@
 SMODS.Joker{
-
     key = "quiz_joker",
-
-    atlas = "placeholders",
-
+    atlas = "jokers",
+    discovered = true,
     pos = {
-        x = 0,
+        x = 8,
         y = 0
     },
-
     config = {
         extra = {
             discards = 2
         }
     },
-
     rarity = 3,
-
     cost = 7,
-
     loc_vars = function(self, infoqueue, card)
         return {
             vars = {
@@ -27,15 +21,19 @@ SMODS.Joker{
             }
         }
     end,
-
+    --what happens when you get it
     add_to_deck = function(self, card, from_debuff)
+        -- sets the amount discards will be at at end of round
         G.GAME.round_resets.discards = G.GAME.round_resets.discards + card.ability.extra.discards
+        --increases current discards by amount
         ease_discard(card.ability.extra.discards)        
     end,
+    --what appens when you get rid of it
     remove_from_deck = function(self, card, from_debuff)
         G.GAME.round_resets.discards = G.GAME.round_resets.discards - card.ability.extra.discards
         ease_discard(-card.ability.extra.discards)     
     end,
+    --what happens in the cashout screen
     calc_dollar_bonus = function(self, card)
         return G.GAME.current_round.discards_left
     end

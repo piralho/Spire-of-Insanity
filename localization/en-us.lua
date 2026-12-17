@@ -36,6 +36,45 @@ return {
                   }
                 }
             },
+            j_TSoI_egg = {
+                name = "Egg?",
+                text = {{
+                    "This joker gains {C:money}$#1#{} of",
+                    "{C:attention}sell value{} at",
+                    "end of round"},
+                    {
+                        "This joker will {C:green}evolve{} if",
+                        "it surpasses {C:attention}$20{} of {C:attention}sell value",
+                        "{C:inactive,s:0.8}It's evolution!"
+
+                    }
+                }
+            },
+            j_TSoI_eggman = {
+                name = "E.G.G.M.A.N",
+                text = {
+                    {
+                    "This joker gains {C:money}$#1#{} of",
+                    "{C:attention}sell value{} at",
+                    "end of round"
+                    },
+                    {
+                    "On play hand converts the",
+                    "{C:attention}rightmost non-Stone card",
+                    "into a {C:attention}Stone Card.",
+                    "{C:attention}Stone Cards{} now give",
+                    "{C:chips}+#2# chips{}, {X:mult,C:white} X#3# {} mult",
+                    "and {C:money}+$#4# dollars."
+                    }
+                }
+            },
+            j_TSoI_exam_joker = {
+                name = "Exam Joker",
+                text = {
+                    "While this joker is held",
+                    "{C:attention}Booster Packs{} are {C:money}free"
+                }
+            },
         }
     }
 }

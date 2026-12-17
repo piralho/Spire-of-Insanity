@@ -1,26 +1,18 @@
 SMODS.Joker{
-
     key = "icle_joker",
-
-    atlas = "placeholders",
-
+    atlas = "jokers",
+    discovered = true,
     pos = {
-        x = 0,
-        y = 0
+        x = 4,
+        y = 4
     },
-
-    config = {
-        extra = {
+    config = {extra = {
             dollars = 1,
             reset = 1,
             scalar = 1
-        }
-    },
-
+        }},
     rarity = 2,
-
     cost = 6,
-
     loc_vars = function(self, infoqueue, card)
         return {
             vars = {
@@ -30,7 +22,6 @@ SMODS.Joker{
             }
         }
     end,
-
     calculate = function(self, card, context)
         --if we are looking at a scoring card at a time and the cards are being scored(thats what G.play means) and the card is a club
         if context.individual and context.cardarea == G.play and context.other_card:is_suit("Clubs") then
@@ -44,13 +35,12 @@ SMODS.Joker{
                 message_colour = G.C.ATTENTION
             })
         end
-            -- if the rounf is over and make sure this doesn't scale twice with blueprint and make sure there isn't some evil thing with like golds and steels
+            -- if the round is over and make sure this doesn't scale twice with blueprint and make sure there isn't some evil thing with like golds and steels
         if context.end_of_round and not context.blueprint and not context.repetition and not context.individual  then
             card.ability.extra.dollars = card.ability.extra.reset
             return {
                 message = localize("k_reset")
             }
-        
         end
     end
     }
