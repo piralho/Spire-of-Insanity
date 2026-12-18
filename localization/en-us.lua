@@ -96,6 +96,15 @@ return {
                     "{C:inactive,s:0.8}Currently at {C:money,s:0.8}$#2#"
 
                 }
+            },
+            c_tsoi_bomb_fish = {
+                name = "Bomb Fish",
+                text = {
+                    "On use adds {C:attention}#1#%{} of blind",
+                    "requirement to score",
+                    "{C:inactive,s:0.8}(will not win blind until",
+                    "{C:inactive,s:0.8}hand is played)"
+                }
             }
         },
         Other = {
@@ -117,20 +126,23 @@ return {
             p_tsoi_insanity = {
                 name = "Insanity Pack",
                 text = {"Choose {C:attention}#1#{} of up to",
-                        "{C:attention}#2#{} {C:tsoi_insanity}Insane{} Jokers"}
+                        "{C:attention}#2#{} {C:tsoi_insanity}Insane{} Jokers"
+                        }
 
                                 },
-    misc = {
-        dictionary = {
-            b_tsoi_bomb_fish_cards = "Bomb Fish Cards",
-            k_tsoi_bomb_fish = "Bomb Fish",
-            k_tsoi_PCHOOOOO = "PCHOOOOO Pack",
-            k_tsoi_insanity = "Insanity Pack"
+                            }
+    },
+        misc = {
+            dictionary = {
+                b_tsoi_bomb_fish_cards = "Bomb Fish Cards",
+                k_tsoi_bomb_fish = "Bomb Fish",
+                k_tsoi_PCHOOOOO = "PCHOOOOO Pack",
+                k_tsoi_insanity = "Insanity Pack"
                         },
-        labels = {
-            tsoi_bomb_fish = "Bomb Fish"
+            labels = {
+                tsoi_bomb_fish = "Bomb Fish"
                     }
-            }
-        }
-    }
+                }
+        
+    
 }

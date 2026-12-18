@@ -36,7 +36,7 @@ SMODS.Joker{
                 }
             else
                 SMODS.destroy_cards(card, nil, nil, true)
-                SMODS.add_card{key = "eggman"}
+                SMODS.add_card{key = "j_tsoi_eggman"}
             
             end
         end

@@ -11,11 +11,10 @@ SMODS.Joker{
             chips = 50,
             xmult = 1.5,
             dollars = 5,
-        }
+            }
     },
     rarity = 3,
-    cost = 2,
-    set = "tsoi_insanity",
+    cost = 34,
     in_pool = function(self, args)
         return false
     end,
@@ -29,7 +28,9 @@ SMODS.Joker{
             }
         }
     end,
+
     calculate = function(self, card, context)
+
         if context.end_of_round and context.game_over == false and context.main_eval and not context.blueprint then
             -- See note about SMODS Scaling Manipulation on the wiki
             card.ability.extra_value = (card.ability.extra_value or 0) + card.ability.extra.scalar
@@ -40,18 +41,16 @@ SMODS.Joker{
             }
         end
         if context.individual and context.cardarea == G.play and SMODS.has_enhancement(context.other_card, 'm_stone') then
-              SMODS.calculate_effect({chips = card.ability.extra.chips}, context.other_card)   
-              SMODS.calculate_effect({xmult = card.ability.extra.xmult}, context.other_card)      
-              SMODS.calculate_effect({dollars = card.ability.extra.dollars}, context.other_card)      
-              G.E_MANAGER:add_event(Event({
-                    trigger = 'after',
-                    delay = 0.0,
+                SMODS.calculate_effect({chips = card.ability.extra.chips, xmult = card.ability.extra.xmult, dollars = card.ability.extra.dollars}, context.other_card)   
+                mymod_play_rising('tsoi_pingas', 0.96 + math.random() * 0.08, 0.05 , 1) 
+                G.E_MANAGER:add_event(Event({
                     func = function()
-                    play_sound('tsoi_pingas', 0.96 + math.random() * 0.08, 1) 
-                    card:juice_up()
-                    return true
+                        card:juice_up()
+                        return true
                     end
                 }))
+
+
         end
         if context.before and not context.blueprint and context.main_eval then
             for i_card = #context.full_hand, 1, -1 do

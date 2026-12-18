@@ -1,4 +1,7 @@
 --atlas just means like sprite stuff
+
+
+
 --#region Atlases
 
 SMODS.Atlas {
@@ -27,6 +30,20 @@ SMODS.Atlas {
     path = "eggman.png",
     px =  935,
     py =  1245
+}
+
+SMODS.Atlas {
+    key = "bomb_fish",
+    path = "bomb_fish.png",
+    px = 142,
+    py = 192
+}
+
+SMODS.Atlas {
+    key = "deltarune_explosion",
+    path = "deltarune_explosion.png",
+    px = 71,
+    py = 100
 }
 
 --#endregion
@@ -58,7 +75,7 @@ for _, file in ipairs(boosters_src) do
     assert(SMODS.load_file("src/boosters/" .. file))()
 end
 
---set bomb fish typr
+--set bomb fish type
 SMODS.ConsumableType {
     key = "tsoi_bomb_fish",
     primary_colour = HEX("E36920"),
@@ -79,5 +96,26 @@ SMODS.ObjectType ({
 
 SMODS.Sound:register_global()
 
+local old_eval = G.FUNCS.evaluate_play
+G.FUNCS.evaluate_play = function(e)
+    G.GAME.mymod_hits = 0
+    return old_eval(e)
+end
+
+function mymod_play_rising(sound, base, step, vol)
+    G.GAME.mymod_hits = (G.GAME.mymod_hits or 0) + 1
+    local pitch = math.min((base or 0.8) + G.GAME.mymod_hits * (step or 0.05), 2.5)
+    G.E_MANAGER:add_event(Event({
+        trigger = "immediate",
+        func = function()
+            play_sound(sound, pitch, vol or 1)
+            return true
+        end
+    }))
+end
+
 --#endregion
 
+--#region Helper stuff loading
+assert(SMODS.load_file("src/helpers.lua"))()
+--#endregion
