@@ -8,6 +8,8 @@ SMODS.Consumable {
     }},
     set = "tsoi_bomb_fish",
     discovered = true,
+    select_card = "consumeables",
+	select_button_text = "b_tsoi_pull",
     loc_vars = function (self, infoqueue, card)
         return {vars = {
             card.ability.extra.percent

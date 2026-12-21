@@ -93,6 +93,8 @@ return {
                 name = "Toil Consumable",
                 text = {
                     "Grants {C:money}$#1#{} per played {C:blue}hands",
+                    "while {C:attention}held{}",
+                    "{C:attention}Resets{} on new ante"
                     "{C:inactive,s:0.8}Currently at {C:money,s:0.8}$#2#"
 
                 }
@@ -136,8 +138,9 @@ return {
             dictionary = {
                 b_tsoi_bomb_fish_cards = "Bomb Fish Cards",
                 k_tsoi_bomb_fish = "Bomb Fish",
-                k_tsoi_PCHOOOOO = "PCHOOOOO Pack",
-                k_tsoi_insanity = "Insanity Pack"
+                k_tsoi_bomb = "PCHOOOOO Pack",
+                k_tsoi_insanity = "Insanity Pack",
+                b_tsoi_pull = "PULL"
                         },
             labels = {
                 tsoi_bomb_fish = "Bomb Fish"
