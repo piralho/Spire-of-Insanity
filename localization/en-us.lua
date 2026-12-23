@@ -94,9 +94,8 @@ return {
                 text = {
                     "Grants {C:money}$#1#{} per played {C:blue}hands",
                     "while {C:attention}held{}",
-                    "{C:attention}Resets{} on new ante"
+                    "{C:attention}Resets{} on new ante",
                     "{C:inactive,s:0.8}Currently at {C:money,s:0.8}$#2#"
-
                 }
             },
             c_tsoi_bomb_fish = {
